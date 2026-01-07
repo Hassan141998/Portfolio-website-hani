@@ -1,0 +1,250 @@
+<!-- templates/project_detail.html -->
+{% extends "base.html" %}
+
+{% block title %}{{ project.title }} - Hassan Ahmed{% endblock %}
+
+{% block content %}
+<section class="project-detail-header" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('{{ project.image_url or "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1920" }}');">
+    <div class="container">
+        <span class="project-category-badge">{{ project.category }}</span>
+        <h1>{{ project.title }}</h1>
+        <div class="project-meta">
+            <span><i class="far fa-calendar"></i> {{ project.date_created.strftime('%B %d, %Y') }}</span>
+        </div>
+    </div>
+</section>
+
+<section class="project-detail-content">
+    <div class="container">
+        <div class="project-detail-grid">
+            <div class="project-main">
+                <h2>Project Overview</h2>
+                <p class="project-description">{{ project.description }}</p>
+
+                <h2>Technologies Used</h2>
+                <div class="tech-tags">
+                    {% for tech in project.technologies.split(',') %}
+                        <span class="tech-tag-large">{{ tech.strip() }}</span>
+                    {% endfor %}
+                </div>
+
+                <h2>Key Features</h2>
+                <ul class="feature-list">
+                    <li>Advanced machine learning algorithms implementation</li>
+                    <li>Real-time data processing and analysis</li>
+                    <li>Interactive visualizations and dashboards</li>
+                    <li>Scalable and production-ready code</li>
+                    <li>Comprehensive documentation</li>
+                </ul>
+
+                <div class="project-links-section">
+                    <a href="https://github.com/Hassan141998" target="_blank" class="btn btn-primary">
+                        <i class="fab fa-github"></i> View on GitHub
+                    </a>
+                    {% if project.demo_url %}
+                    <a href="{{ project.demo_url }}" target="_blank" class="btn btn-secondary">
+                        <i class="fas fa-external-link-alt"></i> Live Demo
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="project-sidebar">
+                <div class="sidebar-card">
+                    <h3>Project Info</h3>
+                    <div class="info-item">
+                        <strong>Category:</strong>
+                        <span>{{ project.category }}</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Date:</strong>
+                        <span>{{ project.date_created.strftime('%B %Y') }}</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Status:</strong>
+                        <span class="status-badge">Completed</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Share Project</h3>
+                    <div class="share-buttons">
+                        <a href="https://github.com/Hassan141998" class="share-btn"><i class="fab fa-twitter"></i></a>
+                        <a href="https://github.com/Hassan141998" class="share-btn"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://github.com/Hassan141998" class="share-btn"><i class="fab fa-facebook"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.project-detail-header {
+    background-size: cover;
+    background-position: center;
+    padding: 200px 0 100px;
+    text-align: center;
+    color: white;
+    margin-top: 60px;
+}
+
+.project-category-badge {
+    display: inline-block;
+    background: white;
+    color: var(--primary);
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.project-detail-header h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.project-meta {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.project-detail-content {
+    padding: 80px 0;
+    background: var(--light);
+}
+
+.project-detail-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+}
+
+.project-main {
+    background: white;
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+.project-main h2 {
+    color: var(--dark);
+    margin: 2rem 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--primary);
+}
+
+.project-description {
+    line-height: 1.8;
+    color: #4a5568;
+    margin-bottom: 2rem;
+}
+
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.tech-tag-large {
+    background: var(--gradient);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    font-weight: 600;
+}
+
+.feature-list {
+    list-style: none;
+    padding: 0;
+}
+
+.feature-list li {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background: var(--light);
+    border-left: 4px solid var(--primary);
+    border-radius: 5px;
+}
+
+.feature-list li:before {
+    content: "✓";
+    color: var(--primary);
+    font-weight: bold;
+    margin-right: 1rem;
+}
+
+.project-links-section {
+    display: flex;
+    gap: 1rem;
+    margin-top: 3rem;
+}
+
+.project-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.sidebar-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+.sidebar-card h3 {
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--light);
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--light);
+}
+
+.status-badge {
+    background: #10b981;
+    color: white;
+    padding: 0.3rem 1rem;
+    border-radius: 15px;
+    font-size: 0.85rem;
+}
+
+.share-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.share-btn {
+    width: 50px;
+    height: 50px;
+    background: var(--gradient);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    transition: transform 0.3s;
+}
+
+.share-btn:hover {
+    transform: translateY(-5px);
+}
+
+@media (max-width: 768px) {
+    .project-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-detail-header h1 {
+        font-size: 2rem;
+    }
+}
+</style>
+{% endblock %}

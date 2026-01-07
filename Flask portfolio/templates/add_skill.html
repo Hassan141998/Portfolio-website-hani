@@ -1,0 +1,47 @@
+<!-- templates/add_skill.html -->
+{% extends "base.html" %}
+
+{% block title %}Add Skill - Hassan Ahmed{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div class="container">
+        <h1>Add New Skill</h1>
+    </div>
+</section>
+
+<section class="form-section">
+    <div class="container">
+        <div class="form-container">
+            <form method="POST" class="project-form">
+                <div class="form-group">
+                    <label for="name">Skill Name *</label>
+                    <input type="text" id="name" name="name" required placeholder="e.g., Python">
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category *</label>
+                    <select id="category" name="category" required>
+                        <option value="Programming Languages">Programming Languages</option>
+                        <option value="Data Science">Data Science</option>
+                        <option value="Frameworks">Frameworks</option>
+                        <option value="Databases">Databases</option>
+                        <option value="Tools">Tools</option>
+                        <option value="Soft Skills">Soft Skills</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="proficiency">Proficiency (0-100) *</label>
+                    <input type="number" id="proficiency" name="proficiency" min="0" max="100" value="80" required>
+                    <small>Enter your proficiency level from 0 to 100</small>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Add Skill
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-background"></div>
+    <div class="container hero-container">
+        <div class="hero-content">
+            <h1 class="hero-title">Hi, I'm <span class="gradient-text">Hassan Ahmed</span></h1>
+            <h2 class="hero-subtitle">Data Scientist & Machine Learning Engineer</h2>
+            <p class="hero-description">
+                Transforming data into actionable insights. Passionate about building intelligent systems
+                that solve real-world problems using machine learning and artificial intelligence.
+            </p>
+            <div class="hero-buttons">
+                <a href="{{ url_for('projects') }}" class="btn btn-primary">
+                    <i class="fas fa-folder-open"></i> View Projects
+                </a>
+                <a href="{{ url_for('contact') }}" class="btn btn-secondary">
+                    <i class="fas fa-envelope"></i> Get in Touch
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="scroll-indicator">
+        <div class="mouse"></div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="container">
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>Machine Learning</h3>
+                <p>Building predictive models and intelligent systems using state-of-the-art ML algorithms.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Data Analysis</h3>
+                <p>Extracting meaningful insights from complex datasets through advanced analytics.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>Full Stack Development</h3>
+                <p>Creating end-to-end solutions with modern web technologies and frameworks.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
